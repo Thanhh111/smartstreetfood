@@ -1,8 +1,10 @@
 ﻿using Microsoft.Maui.Controls.Maps;
 using Microsoft.Maui.Maps;
+using Microsoft.Maui;
 using SmartFoodStreet.Mobile.Helpers;
 using SmartFoodStreet.Mobile.Models;
 using SmartFoodStreet.Mobile.Services;
+using SmartFoodStreet.Mobile.Views;
 
 namespace SmartFoodStreet.Mobile.Views;
 
@@ -26,7 +28,8 @@ public partial class MapPage : ContentPage
         FoodMap.Pins.Clear();
 
         var pois = _poiService.GetSamplePois();
-        if (pois.Count == 0) return;
+        if (pois.Count == 0)
+            return;
 
         // Zoom map theo POI đầu tiên
         var center = new Location(pois[0].Latitude, pois[0].Longitude);
@@ -78,7 +81,8 @@ public partial class MapPage : ContentPage
     private bool CanPlay(int poiId)
     {
         var history = _playbackHistories.FirstOrDefault(x => x.PoiId == poiId);
-        if (history == null) return true;
+        if (history == null)
+            return true;
 
         return (DateTime.Now - history.LastPlayedAt).TotalMinutes >= 3;
     }
@@ -98,5 +102,17 @@ public partial class MapPage : ContentPage
         {
             history.LastPlayedAt = DateTime.Now;
         }
+    }
+    private async void OnOpenQrScannerClicked(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new QrScannerPage());
+    }
+
+    private async void OnOpenAnalyticsClicked(object sender, EventArgs e)
+    {
+        var analyticsPage =
+            IPlatformApplication.Current.Services.GetService<AnalyticsPage>();
+
+        await Navigation.PushAsync(analyticsPage);
     }
 }

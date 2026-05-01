@@ -1,5 +1,8 @@
-﻿using ZXing.Net.Maui.Controls;
-
+﻿using Microsoft.Extensions.DependencyInjection;
+using SmartFoodStreet.Mobile.Data;
+using ZXing.Net.Maui.Controls;
+using SmartFoodStreet.Mobile.Services;
+using SmartFoodStreet.Mobile.Views;
 namespace SmartFoodStreet.Mobile;
 
 public static class MauiProgram
@@ -17,7 +20,12 @@ public static class MauiProgram
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                 fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
             });
-
+        builder.Services.AddSingleton<AppDatabase>(
+        s => new AppDatabase(DatabaseConstants.DatabasePath));
+        builder.Services.AddSingleton<PoiRepository>();
+        builder.Services.AddSingleton<PlaybackHistoryRepository>();
+        builder.Services.AddSingleton<AnalyticsService>();
+        builder.Services.AddTransient<AnalyticsPage>();
         return builder.Build();
     }
 }
