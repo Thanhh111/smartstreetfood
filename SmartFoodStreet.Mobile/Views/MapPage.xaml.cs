@@ -1,5 +1,6 @@
 ﻿using Microsoft.Maui.Controls.Maps;
 using Microsoft.Maui.Maps;
+using Microsoft.Maui;
 using SmartFoodStreet.Mobile.Helpers;
 using SmartFoodStreet.Mobile.Models;
 using SmartFoodStreet.Mobile.Services;
@@ -167,6 +168,18 @@ public partial class MapPage : ContentPage
         {
             history.LastPlayedAt = DateTime.Now;
         }
+    }
+    private async void OnOpenQrScannerClicked(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new QrScannerPage());
+    }
+
+    private async void OnOpenAnalyticsClicked(object sender, EventArgs e)
+    {
+        var analyticsPage =
+            IPlatformApplication.Current.Services.GetService<AnalyticsPage>();
+
+        await Navigation.PushAsync(analyticsPage);
     }
 
     private async void OnOpenQrScannerClicked(object sender, EventArgs e)
