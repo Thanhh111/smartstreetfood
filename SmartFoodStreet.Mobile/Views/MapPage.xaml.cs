@@ -169,18 +169,8 @@ public partial class MapPage : ContentPage
             history.LastPlayedAt = DateTime.Now;
         }
     }
-    private async void OnOpenQrScannerClicked(object sender, EventArgs e)
-    {
-        await Navigation.PushAsync(new QrScannerPage());
-    }
 
-    private async void OnOpenAnalyticsClicked(object sender, EventArgs e)
-    {
-        var analyticsPage =
-            IPlatformApplication.Current.Services.GetService<AnalyticsPage>();
 
-        await Navigation.PushAsync(analyticsPage);
-    }
 
     private async void OnOpenQrScannerClicked(object sender, EventArgs e)
     {
