@@ -1,0 +1,6 @@
+@SmartFoodStreet.Api_HostAddress = http://localhost:5263
+
+GET {{SmartFoodStreet.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

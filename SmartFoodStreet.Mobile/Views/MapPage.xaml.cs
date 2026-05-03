@@ -3,20 +3,28 @@ using Microsoft.Maui.Maps;
 using SmartFoodStreet.Mobile.Helpers;
 using SmartFoodStreet.Mobile.Models;
 using SmartFoodStreet.Mobile.Services;
-
+using SmartFoodStreet.Mobile.Data.Entities;
 namespace SmartFoodStreet.Mobile.Views;
 
 public partial class MapPage : ContentPage
 {
-    private readonly PoiMockService _poiService = new();
+    private readonly PoiRepository _poiRepository;
+    private readonly PlaybackHistoryRepository _historyRepository;
+    private readonly PoiApiService _poiApiService;
     private readonly LocationService _locationService = new();
     private readonly SpeechService _speechService = new();
 
     private readonly List<PlaybackHistory> _playbackHistories = new();
 
-    public MapPage()
+    public MapPage(
+        PoiRepository poiRepository,
+        PlaybackHistoryRepository historyRepository,
+        PoiApiService poiApiService)
     {
         InitializeComponent();
+        _poiRepository = poiRepository;
+        _historyRepository = historyRepository;
+        _poiApiService = poiApiService;
     }
 
     protected override async void OnAppearing()
@@ -25,10 +33,10 @@ public partial class MapPage : ContentPage
 
         FoodMap.Pins.Clear();
 
-        var pois = _poiService.GetSamplePois();
-        if (pois.Count == 0) return;
+        var pois = await LoadPoisAsync();
+        if (pois.Count == 0)
+            return;
 
-        // Zoom map theo POI đầu tiên
         var center = new Location(pois[0].Latitude, pois[0].Longitude);
         FoodMap.MoveToRegion(
             MapSpan.FromCenterAndRadius(center, Distance.FromKilometers(1)));
@@ -44,8 +52,67 @@ public partial class MapPage : ContentPage
             });
         }
 
-        // Bắt đầu theo dõi vị trí
         await CheckGeofenceAsync(pois);
+    }
+    private async Task CachePoisFromApiAsync(List<PoiModel> apiPois)
+    {
+        var entities = apiPois.Select(p => new PoiEntity
+        {
+            Id = p.Id,
+            Name = p.Name,
+            Description = p.Description,
+            Address = p.Address,
+            Latitude = p.Latitude,
+            Longitude = p.Longitude,
+            RadiusMeters = p.RadiusMeters,
+            TtsScript = p.TtsScript ?? "",
+            QrCodeValue = p.QrCodeValue ?? "",
+            IsActive = true
+        }).ToList();
+
+        await _poiRepository.ReplaceAllAsync(entities);
+    }
+    private async Task<List<PoiModel>> LoadPoisAsync()
+    {
+        try
+        {
+            System.Diagnostics.Debug.WriteLine("Đang thử lấy dữ liệu từ API...");
+            var apiPois = await _poiApiService.GetAllAsync();
+
+            System.Diagnostics.Debug.WriteLine($"API trả về {apiPois.Count} quán");
+
+            if (apiPois.Any())
+            {
+                await CachePoisFromApiAsync(apiPois);
+
+                System.Diagnostics.Debug.WriteLine("Đang dùng dữ liệu từ API");
+                return apiPois;
+            }
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"API lỗi: {ex.Message}");
+        }
+
+        System.Diagnostics.Debug.WriteLine("Fallback về SQLite");
+
+        var poiEntities = await _poiRepository.GetAllAsync();
+
+        return poiEntities
+            .Where(p => p.IsActive)
+            .Select(p => new PoiModel
+            {
+                Id = p.Id,
+                Name = p.Name,
+                Description = p.Description,
+                Address = p.Address,
+                Latitude = p.Latitude,
+                Longitude = p.Longitude,
+                RadiusMeters = p.RadiusMeters,
+                TtsScript = p.TtsScript,
+                QrCodeValue = p.QrCodeValue
+            })
+            .ToList();
     }
 
     private async Task CheckGeofenceAsync(List<PoiModel> pois)
@@ -68,17 +135,19 @@ public partial class MapPage : ContentPage
                 {
                     MarkPlayed(poi.Id);
                     await _speechService.SpeakAsync(poi.TtsScript ?? poi.Name);
+                    await _historyRepository.SaveAsync(poi.Id, "GEOFENCE");
                 }
             }
 
-            await Task.Delay(5000); // kiểm tra mỗi 5 giây
+            await Task.Delay(5000);
         }
     }
 
     private bool CanPlay(int poiId)
     {
         var history = _playbackHistories.FirstOrDefault(x => x.PoiId == poiId);
-        if (history == null) return true;
+        if (history == null)
+            return true;
 
         return (DateTime.Now - history.LastPlayedAt).TotalMinutes >= 3;
     }
@@ -97,6 +166,22 @@ public partial class MapPage : ContentPage
         else
         {
             history.LastPlayedAt = DateTime.Now;
+        }
+    }
+
+    private async void OnOpenQrScannerClicked(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new QrScannerPage(_historyRepository, _poiRepository));
+    }
+
+    private async void OnOpenAnalyticsClicked(object sender, EventArgs e)
+    {
+        var analyticsPage =
+            IPlatformApplication.Current.Services.GetService<AnalyticsPage>();
+
+        if (analyticsPage != null)
+        {
+            await Navigation.PushAsync(analyticsPage);
         }
     }
 }

@@ -18,7 +18,8 @@ public class PoiMockService
                 Longitude = 106.7009,
                 RadiusMeters = 50,
                 Priority = 1,
-                TtsScript = "Đây là quán bún bò Huế nổi bật trong tuyến phố ẩm thực."
+                TtsScript = "Đây là quán bún bò Huế nổi bật trong tuyến phố ẩm thực.",
+                QrCodeValue = "POI_001"
             },
             new PoiModel
             {
@@ -30,7 +31,8 @@ public class PoiMockService
                 Longitude = 106.7013,
                 RadiusMeters = 50,
                 Priority = 1,
-                TtsScript = "Đây là quán trà sữa được nhiều bạn trẻ yêu thích."
+                TtsScript = "Đây là quán trà sữa được nhiều bạn trẻ yêu thích.",
+                QrCodeValue = "POI_002"
             },
             new PoiModel
             {
@@ -42,7 +44,8 @@ public class PoiMockService
                 Longitude = 106.7017,
                 RadiusMeters = 50,
                 Priority = 1,
-                TtsScript = "Đây là quán đồ nướng nổi bật về đêm."
+                TtsScript = "Đây là quán đồ nướng nổi bật về đêm.",
+                QrCodeValue = "POI_003"
             }
         };
     }

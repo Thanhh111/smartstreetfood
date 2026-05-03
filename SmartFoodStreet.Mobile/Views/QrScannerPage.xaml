@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SmartFoodStreet.Mobile.Views.QrScannerPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.MAUI.Controls"
+    Title="Quét QR quán ăn">
+
+    <Grid RowDefinitions="*,Auto">
+        <zxing:CameraBarcodeReaderView
+            x:Name="cameraBarcodeReaderView"
+            Grid.Row="0"
+            BarcodesDetected="BarcodesDetected" />
+
+        <Label
+            Grid.Row="1"
+            Padding="16"
+            FontSize="16"
+            HorizontalTextAlignment="Center"
+            Text="Đưa camera về phía mã QR của quán ăn"
+            TextColor="Black" />
+    </Grid>
+</ContentPage>

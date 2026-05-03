@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37027.9 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartFoodStreet.Api", "SmartFoodStreet.Api.csproj", "{D525990D-5F4B-41A9-B000-49CCE569EB19}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D525990D-5F4B-41A9-B000-49CCE569EB19}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D525990D-5F4B-41A9-B000-49CCE569EB19}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D525990D-5F4B-41A9-B000-49CCE569EB19}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D525990D-5F4B-41A9-B000-49CCE569EB19}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6B72237F-4C02-466D-BAFD-1B27B510A5DB}
+	EndGlobalSection
+EndGlobal
