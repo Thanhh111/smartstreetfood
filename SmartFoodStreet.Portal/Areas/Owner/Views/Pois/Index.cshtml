@@ -1,0 +1,74 @@
+﻿@model List<SmartFoodStreet.Portal.Models.PoiDto>
+
+@{
+    ViewData["Title"] = "Quán của tôi";
+}
+
+<div class="container mt-4">
+    <h1>Quán của tôi</h1>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <p>
+        <a class="btn btn-primary" href="/Owner/Pois/Create">Thêm quán mới</a>
+    </p>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Bạn chưa có quán nào. Hãy bấm "Thêm quán mới" để tạo quán đầu tiên.
+        </div>
+    }
+    else
+    {
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Tên quán</th>
+                    <th>Địa chỉ</th>
+                    <th>Vĩ độ</th>
+                    <th>Kinh độ</th>
+                    <th>Bán kính</th>
+                    <th>QR</th>
+                    <th>Hoạt động</th>
+                    <th style="width: 160px;">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var poi in Model)
+                {
+                    <tr>
+                        <td>@poi.Id</td>
+                        <td>@poi.Name</td>
+                        <td>@poi.Address</td>
+                        <td>@poi.Latitude</td>
+                        <td>@poi.Longitude</td>
+                        <td>@poi.RadiusMeters m</td>
+                        <td>@poi.QrCodeValue</td>
+                        <td>
+                            @if (poi.IsActive)
+                            {
+                                <span class="badge bg-success">Đang bật</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Đang tắt</span>
+                            }
+                        </td>
+                        <td>
+                            <a href="/Owner/Pois/Edit/@poi.Id">Sửa</a>
+                            |
+                            <a href="/Owner/Pois/Delete/@poi.Id">Xóa</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

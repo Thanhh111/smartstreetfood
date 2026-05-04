@@ -1,0 +1,76 @@
+﻿@model SmartFoodStreet.Portal.Models.PoiDto
+
+@{
+    ViewData["Title"] = "Sửa quán";
+}
+
+<div class="container mt-4">
+    <h1>Sửa quán</h1>
+
+    <form method="post" action="/Admin/Pois/Edit/@Model.Id">
+        <div class="text-danger">
+            @Html.ValidationSummary()
+        </div>
+
+        <input type="hidden" name="Id" value="@Model.Id" />
+        <input type="hidden" name="OwnerUserId" value="@Model.OwnerUserId" />
+
+        <div class="mb-3">
+            <label class="form-label">Tên quán</label>
+            <input class="form-control" name="Name" value="@Model.Name" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Mô tả</label>
+            <textarea class="form-control" name="Description" rows="3">@Model.Description</textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Địa chỉ</label>
+            <input class="form-control" name="Address" value="@Model.Address" />
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Vĩ độ</label>
+                <input class="form-control" name="Latitude" value="@Model.Latitude" />
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Kinh độ</label>
+                <input class="form-control" name="Longitude" value="@Model.Longitude" />
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label class="form-label">Bán kính mét</label>
+                <input class="form-control" name="RadiusMeters" value="@Model.RadiusMeters" />
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">TTS Script</label>
+            <textarea class="form-control" name="TtsScript" rows="3">@Model.TtsScript</textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">QR Code Value</label>
+            <input class="form-control" name="QrCodeValue" value="@Model.QrCodeValue" />
+        </div>
+
+        <div class="form-check mb-3">
+            @if (Model.IsActive)
+            {
+                <input class="form-check-input" type="checkbox" name="IsActive" value="true" checked />
+            }
+            else
+            {
+                <input class="form-check-input" type="checkbox" name="IsActive" value="true" />
+            }
+
+            <label class="form-check-label">Đang hoạt động</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Cập nhật</button>
+        <a class="btn btn-secondary" href="/Admin/Pois">Quay lại</a>
+    </form>
+</div>

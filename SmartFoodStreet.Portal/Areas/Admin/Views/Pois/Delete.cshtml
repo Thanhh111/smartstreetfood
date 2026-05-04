@@ -1,0 +1,32 @@
+﻿@model SmartFoodStreet.Portal.Models.PoiDto
+
+@{
+    ViewData["Title"] = "Xóa quán";
+}
+
+<div class="container mt-4">
+    <h1>Xóa quán</h1>
+
+    <div class="alert alert-warning">
+        Bạn có chắc chắn muốn xóa quán này không?
+    </div>
+
+    <dl class="row">
+        <dt class="col-sm-3">ID</dt>
+        <dd class="col-sm-9">@Model.Id</dd>
+
+        <dt class="col-sm-3">Tên quán</dt>
+        <dd class="col-sm-9">@Model.Name</dd>
+
+        <dt class="col-sm-3">Địa chỉ</dt>
+        <dd class="col-sm-9">@Model.Address</dd>
+
+        <dt class="col-sm-3">QR</dt>
+        <dd class="col-sm-9">@Model.QrCodeValue</dd>
+    </dl>
+
+    <form method="post" action="/Admin/Pois/DeleteConfirmed/@Model.Id">
+        <button type="submit" class="btn btn-danger">Xác nhận xóa</button>
+        <a class="btn btn-secondary" href="/Admin/Pois">Hủy</a>
+    </form>
+</div>

@@ -16,4 +16,6 @@ public class Poi
     public string QrCodeValue { get; set; } = "";
 
     public bool IsActive { get; set; }
+
+    public string OwnerUserId { get; set; } = "";
 }

@@ -1,0 +1,79 @@
+﻿@model List<SmartFoodStreet.Portal.Models.PoiDto>
+
+@{
+    ViewData["Title"] = "Quản lý quán";
+}
+
+<div class="container mt-4">
+    <h1>Quản lý quán ăn</h1>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <p>
+        <a class="btn btn-primary" href="/Admin/Pois/Create">Thêm quán mới</a>
+    </p>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tên quán</th>
+                <th>Địa chỉ</th>
+                <th>Vĩ độ</th>
+                <th>Kinh độ</th>
+                <th>Bán kính</th>
+                <th>QR</th>
+                <th>Hoạt động</th>
+                <th style="width: 160px;">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var poi in Model)
+            {
+                <tr>
+                    <td>@poi.Id</td>
+                    <td>@poi.Name</td>
+                    <td>@poi.Address</td>
+                    <td>@poi.Latitude</td>
+                    <td>@poi.Longitude</td>
+                    <td>@poi.RadiusMeters m</td>
+                    <td>@poi.QrCodeValue</td>
+                    <td>
+                        @if (poi.IsActive)
+                        {
+                            <span class="badge bg-success">Đang bật</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Đang tắt</span>
+                        }
+                    </td>
+                    <td>
+                        <a class="btn btn-sm btn-warning" href="/Admin/Pois/Edit/@poi.Id">Sửa</a>
+                        <a class="btn btn-sm btn-danger" href="/Admin/Pois/Delete/@poi.Id">Xóa</a>
+
+                        @if (poi.IsActive)
+                        {
+                            <a class="btn btn-sm btn-secondary"
+                               href="/Admin/Pois/Deactivate/@poi.Id">
+                                Tắt
+                            </a>
+                        }
+                        else
+                        {
+                            <a class="btn btn-sm btn-success"
+                               href="/Admin/Pois/Approve/@poi.Id">
+                                Duyệt
+                            </a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

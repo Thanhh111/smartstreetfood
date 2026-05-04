@@ -50,6 +50,10 @@ namespace SmartFoodStreet.Api.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("OwnerUserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("QrCodeValue")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");

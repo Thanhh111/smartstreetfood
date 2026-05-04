@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartFoodStreet.Mobile", "S
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartFoodStreet.Api", "SmartFoodStreet.Api\SmartFoodStreet.Api.csproj", "{2E972CE2-DBFD-C3EE-0F35-E2492AB4400F}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartFoodStreet.Portal", "SmartFoodStreet.Portal\SmartFoodStreet.Portal.csproj", "{67516DE7-BA46-4B8C-88ED-C0C418B4431E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -22,6 +24,10 @@ Global
 		{2E972CE2-DBFD-C3EE-0F35-E2492AB4400F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2E972CE2-DBFD-C3EE-0F35-E2492AB4400F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2E972CE2-DBFD-C3EE-0F35-E2492AB4400F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{67516DE7-BA46-4B8C-88ED-C0C418B4431E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{67516DE7-BA46-4B8C-88ED-C0C418B4431E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{67516DE7-BA46-4B8C-88ED-C0C418B4431E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{67516DE7-BA46-4B8C-88ED-C0C418B4431E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
